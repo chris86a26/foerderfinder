@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Förderfinder – Förderprogramme für KMU finden</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>Deutschland-Förderfinder</h1>
+    <p>Förderprogramme für KMU finden &amp; Antragsskizze generieren</p>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- Search Wizard -->
+  <section class="wizard" id="wizard">
+    <h2>Projekt-Eckdaten eingeben</h2>
+    <form id="searchForm">
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="orgType">Organisationstyp</label>
+          <select id="orgType" name="orgType">
+            <option value="">— Bitte wählen —</option>
+            <option value="kmu">KMU</option>
+            <option value="startup">Startup / Existenzgründung</option>
+            <option value="forschung">Forschungseinrichtung</option>
+            <option value="grossunternehmen">Großunternehmen</option>
+            <option value="verein">Verein / gemeinnützig</option>
+            <option value="kommune">Kommune / öffentlich</option>
+            <option value="freiberufler">Freiberufler</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="state">Bundesland</label>
+          <select id="state" name="state">
+            <option value="">Deutschlandweit</option>
+            <option value="Baden-Württemberg">Baden-Württemberg</option>
+            <option value="Bayern">Bayern</option>
+            <option value="Berlin">Berlin</option>
+            <option value="Brandenburg">Brandenburg</option>
+            <option value="Bremen">Bremen</option>
+            <option value="Hamburg">Hamburg</option>
+            <option value="Hessen">Hessen</option>
+            <option value="Mecklenburg-Vorpommern">Mecklenburg-Vorpommern</option>
+            <option value="Niedersachsen">Niedersachsen</option>
+            <option value="Nordrhein-Westfalen">Nordrhein-Westfalen</option>
+            <option value="Rheinland-Pfalz">Rheinland-Pfalz</option>
+            <option value="Saarland">Saarland</option>
+            <option value="Sachsen">Sachsen</option>
+            <option value="Sachsen-Anhalt">Sachsen-Anhalt</option>
+            <option value="Schleswig-Holstein">Schleswig-Holstein</option>
+            <option value="Thüringen">Thüringen</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="domain">Themenfeld</label>
+          <select id="domain" name="domain">
+            <option value="">— Bitte wählen —</option>
+            <option value="IT & Digital">IT &amp; Digital</option>
+            <option value="Energie & Umwelt">Energie &amp; Umwelt</option>
+            <option value="Forschung & Entwicklung">Forschung &amp; Entwicklung</option>
+            <option value="Gründung">Gründung</option>
+            <option value="Handwerk & Produktion">Handwerk &amp; Produktion</option>
+            <option value="Gesundheit">Gesundheit</option>
+            <option value="Bildung">Bildung</option>
+            <option value="Export & International">Export &amp; International</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="budget">Budget (EUR)</label>
+          <input type="number" id="budget" name="budget" placeholder="z.B. 100000" min="0">
+        </div>
+
+        <div class="form-group">
+          <label for="durationMonths">Laufzeit (Monate)</label>
+          <input type="number" id="durationMonths" name="durationMonths" placeholder="z.B. 24" min="1" max="120">
+        </div>
+
+        <div class="form-group">
+          <label for="trl">Technology Readiness Level (1–9)</label>
+          <input type="number" id="trl" name="trl" placeholder="z.B. 5" min="1" max="9">
+        </div>
+
+        <div class="form-group full">
+          <label for="keywords">Keywords (kommagetrennt)</label>
+          <input type="text" id="keywords" name="keywords" placeholder="z.B. KI, Nachhaltigkeit, Prototyp">
+        </div>
+
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary" id="searchBtn">Förderprogramme suchen</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Results -->
+  <section class="results hidden" id="resultsSection">
+    <h2>Ergebnisse <span id="resultCount"></span></h2>
+    <div id="resultsList"></div>
+    <div id="debugInfo" class="hidden" style="margin-top:16px; font-size:0.82rem; color:#6b7280; background:#f8f9fb; padding:12px; border-radius:8px;"></div>
+    <span class="debug-toggle hidden" id="debugToggle">Debug-Info anzeigen</span>
+  </section>
+
+  <!-- Detail + Draft -->
+  <section class="detail-panel hidden" id="detailPanel">
+    <h2 id="detailTitle"></h2>
+    <p id="detailDescription" style="margin-bottom:12px;color:#6b7280;"></p>
+    <div id="detailMeta" style="margin-bottom:16px;"></div>
+
+    <h3 style="margin-bottom:8px;">Antragsskizze generieren</h3>
+    <div class="form-grid" style="margin-bottom:12px;">
+      <div class="form-group">
+        <label for="draftProjectTitle">Projekttitel</label>
+        <input type="text" id="draftProjectTitle" placeholder="Mein Innovationsprojekt">
+      </div>
+      <div class="form-group">
+        <label for="draftOrgName">Organisation</label>
+        <input type="text" id="draftOrgName" placeholder="Meine GmbH">
+      </div>
+      <div class="form-group">
+        <label for="draftTeamSize">Teamgröße</label>
+        <input type="number" id="draftTeamSize" value="3" min="1">
+      </div>
+      <div class="form-group full">
+        <label for="draftDescription">Projektbeschreibung</label>
+        <textarea id="draftDescription" rows="3" placeholder="Kurze Beschreibung Ihres Vorhabens..."></textarea>
+      </div>
+    </div>
+    <button class="btn btn-primary btn-sm" id="generateDraftBtn">Skizze generieren</button>
+    <button class="btn btn-secondary btn-sm" id="backToResults">Zurück zu Ergebnissen</button>
+
+    <div class="hidden" id="draftSection" style="margin-top:20px;">
+      <h3>Antragsskizze (Markdown)</h3>
+      <div class="draft-output" id="draftOutput"></div>
+      <div class="actions" style="margin-top:10px;">
+        <button class="btn btn-secondary btn-sm" id="copyDraft">In Zwischenablage kopieren</button>
+        <button class="btn btn-secondary btn-sm" id="downloadDraft">Als .md herunterladen</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    Förderfinder MVP – Demo, keine Rechts- oder Förderberatung.
+    Datenquellen: GovData CKAN API, statischer Katalog.
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

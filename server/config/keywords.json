@@ -1,0 +1,36 @@
+{
+  "fundingKeywords": [
+    "förderung", "foerderung", "förderprogramm", "foerderprogramm",
+    "zuschuss", "zuwendung", "beihilfe", "subvention",
+    "grant", "funding", "subsidy",
+    "innovation", "forschung", "entwicklung",
+    "digitalisierung", "digital", "transformation",
+    "energie", "energiewende", "klimaschutz", "nachhaltigkeit",
+    "gruendung", "gründung", "startup", "existenzgründung",
+    "investition", "kredit", "darlehen",
+    "technologie", "transfer", "kooperation",
+    "mittelstand", "kmu", "sme", "handwerk",
+    "bildung", "weiterbildung", "qualifizierung",
+    "export", "internationalisierung",
+    "umwelt", "ressourceneffizienz", "kreislaufwirtschaft"
+  ],
+  "domainMapping": {
+    "IT & Digital": ["digitalisierung", "digital", "software", "it", "ki", "ai", "cyber", "daten"],
+    "Energie & Umwelt": ["energie", "solar", "wind", "wasserstoff", "klima", "umwelt", "nachhaltigkeit"],
+    "Forschung & Entwicklung": ["forschung", "entwicklung", "innovation", "patent", "technologie"],
+    "Gründung": ["gründung", "gruendung", "startup", "existenz", "neugründung"],
+    "Handwerk & Produktion": ["handwerk", "produktion", "fertigung", "industrie", "manufacturing"],
+    "Gesundheit": ["gesundheit", "medizin", "pharma", "biotech", "pflege"],
+    "Bildung": ["bildung", "weiterbildung", "qualifizierung", "schulung", "ausbildung"],
+    "Export & International": ["export", "international", "außenhandel", "auslandsmarkt"]
+  },
+  "orgTypeLabels": {
+    "kmu": "KMU (kleine und mittlere Unternehmen)",
+    "startup": "Startup / Existenzgründung",
+    "forschung": "Forschungseinrichtung",
+    "grossunternehmen": "Großunternehmen",
+    "verein": "Verein / gemeinnützige Organisation",
+    "kommune": "Kommune / öffentliche Einrichtung",
+    "freiberufler": "Freiberufler / Soloselbständige"
+  }
+}

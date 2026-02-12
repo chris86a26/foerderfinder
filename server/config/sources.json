@@ -1,0 +1,36 @@
+{
+  "ckanEndpoints": [
+    {
+      "id": "govdata",
+      "name": "GovData (Bund)",
+      "baseUrl": "https://www.govdata.de/ckan/api/3/action",
+      "enabled": true
+    },
+    {
+      "id": "hamburg",
+      "name": "Transparenzportal Hamburg",
+      "baseUrl": "https://suche.transparenz.hamburg.de/api/3/action",
+      "enabled": true
+    }
+  ],
+  "allowedHosts": [
+    "www.govdata.de",
+    "suche.transparenz.hamburg.de",
+    "daten.berlin.de",
+    "opendata.bayern.de"
+  ],
+  "resourceDownload": {
+    "maxSizeBytes": 5242880,
+    "maxResourcesPerSearch": 3,
+    "allowedFormats": ["csv", "json"],
+    "timeoutMs": 10000
+  },
+  "cache": {
+    "ttlMs": 86400000,
+    "directory": "./cache"
+  },
+  "rateLimit": {
+    "windowMs": 60000,
+    "max": 30
+  }
+}

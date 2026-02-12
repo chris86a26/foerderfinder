@@ -1,0 +1,23 @@
+{
+  "name": "foerderfinder",
+  "version": "1.0.0",
+  "description": "Deutschland-Förderfinder MVP – KMU-Fokus",
+  "main": "server/index.js",
+  "scripts": {
+    "dev": "node server/index.js",
+    "start": "node server/index.js",
+    "test": "node --test 'test/*.test.js'"
+  },
+  "keywords": [
+    "foerderung",
+    "kmu",
+    "govdata",
+    "ckan"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "csv-parse": "^6.1.0",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.2.1"
+  }
+}
